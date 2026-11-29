@@ -189,7 +189,7 @@ export default function TrustPointSystem() {
             viewport={{ once: true }}
             className="bg-gradient-to-br from-green-950/50 to-slate-950 border border-green-800/30 rounded-xl p-8"
           >
-            <h4 className="text-xl font-bold text-white mb-6 text-center">캐시아웃 예시</h4>
+            <h4 className="text-xl font-bold text-white mb-6 text-center">캐시아웃 예시 (예시 계산 — 실제 교환이 아닙니다)</h4>
             <p className="text-xs text-slate-500/70 mb-6 text-center">Cash-out Example</p>
             <div className="flex items-center justify-center gap-8 flex-wrap">
               <div className="text-center">
@@ -231,7 +231,7 @@ export default function TrustPointSystem() {
               viewport={{ once: true }}
               className="bg-gradient-to-br from-purple-950/50 to-slate-950 border border-purple-800/30 rounded-xl p-8"
             >
-              <h4 className="text-xl font-bold text-white mb-6">토큰 정보</h4>
+            <h4 className="text-xl font-bold text-white mb-6">토큰 정보 (계획안 — 발행되지 않았습니다)</h4>
               <p className="text-xs text-slate-500/70 mb-6">Token Information</p>
               <div className="space-y-4">
                 <div className="flex justify-between items-center p-4 bg-slate-950 rounded-lg">

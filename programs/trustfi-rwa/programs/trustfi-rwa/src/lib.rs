@@ -60,10 +60,13 @@ pub mod trustfi_rwa {
 
     /// 구매 기록. 화이트리스트 지갑만 구매할 수 있다.
     /// amount는 구매 단위(데모에서는 USDC 최소 단위 기준)다.
+    /// nonce는 같은 지갑이 같은 자산을 여러 번 살 수 있게 하는 일회성 값이다
+    /// (클라이언트가 생성. 구매 PDA 시드에 들어간다).
     pub fn record_purchase(
         ctx: Context<RecordPurchase>,
         asset_class: AssetClass,
         amount: u64,
+        nonce: u64,
     ) -> Result<()> {
         require!(ctx.accounts.whitelist_entry.whitelisted, TrustFiError::NotWhitelisted);
         require!(ctx.accounts.asset.asset_class == asset_class, TrustFiError::AssetClassMismatch);
@@ -205,7 +208,7 @@ pub struct RemoveFromWhitelist<'info> {
 }
 
 #[derive(Accounts)]
-#[instruction(asset_class: AssetClass)]
+#[instruction(asset_class: AssetClass, amount: u64, nonce: u64)]
 pub struct RecordPurchase<'info> {
     #[account(
         mut,
@@ -222,7 +225,7 @@ pub struct RecordPurchase<'info> {
         init,
         payer = buyer,
         space = 8 + 32 + 32 + 8 + 8 + 1,
-        seeds = [&b"purchase"[..], asset.key().as_ref(), buyer.key().as_ref()],
+        seeds = [&b"purchase"[..], asset.key().as_ref(), buyer.key().as_ref(), &nonce.to_le_bytes()],
         bump
     )]
     pub purchase: Account<'info, Purchase>,

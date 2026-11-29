@@ -368,7 +368,7 @@ export default function FutureRoadmap() {
               <div>
                 <TrendingUp className="w-8 h-8 text-purple-400 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-white mb-1">실시간</div>
-                <div className="text-sm text-slate-400">신용등급 업데이트</div>
+                <div className="text-sm text-slate-400">온체인 활동 점수 업데이트</div>
               </div>
               <div>
                 <Globe className="w-8 h-8 text-purple-400 mx-auto mb-2" />
@@ -377,13 +377,13 @@ export default function FutureRoadmap() {
               </div>
               <div>
                 <Shield className="w-8 h-8 text-purple-400 mx-auto mb-2" />
-                <div className="text-2xl font-bold text-white mb-1">100%</div>
-                <div className="text-sm text-slate-400">온체인 투명성</div>
+                <div className="text-2xl font-bold text-white mb-1">온체인</div>
+                <div className="text-sm text-slate-400">기록 공개</div>
               </div>
               <div>
                 <Zap className="w-8 h-8 text-purple-400 mx-auto mb-2" />
-                <div className="text-2xl font-bold text-white mb-1">즉시</div>
-                <div className="text-sm text-slate-400">이자 지급</div>
+                <div className="text-2xl font-bold text-white mb-1">시뮬레이션</div>
+                <div className="text-sm text-slate-400">수익 분배 시뮬레이션</div>
               </div>
             </div>
           </motion.div>
@@ -447,23 +447,19 @@ export default function FutureRoadmap() {
           </div>
 
           <div className="pt-8 border-t border-purple-800/30">
-            <h5 className="text-lg font-semibold text-white mb-4">평가 요소</h5>
+            <h5 className="text-lg font-semibold text-white mb-4">평가 요소 (온체인 활동 점수 — 신용등급이 아닙니다)</h5>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="text-center">
+                <div className="text-3xl font-bold text-purple-400 mb-1">30%</div>
+                <div className="text-sm text-slate-400">지갑 나이</div>
+              </div>
+              <div className="text-center">
                 <div className="text-3xl font-bold text-purple-400 mb-1">40%</div>
-                <div className="text-sm text-slate-400">온체인 거래 활동</div>
+                <div className="text-sm text-slate-400">트랜잭션 수</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-purple-400 mb-1">30%</div>
-                <div className="text-sm text-slate-400">스마트 컨트랙트 보안</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-purple-400 mb-1">20%</div>
-                <div className="text-sm text-slate-400">커뮤니티 평판</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-purple-400 mb-1">10%</div>
-                <div className="text-sm text-slate-400">거버넌스 참여</div>
+                <div className="text-sm text-slate-400">DeFi 활동</div>
               </div>
             </div>
           </div>

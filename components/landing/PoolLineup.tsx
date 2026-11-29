@@ -6,114 +6,62 @@ import { motion } from "framer-motion"
 export default function PoolLineup() {
   const pools = [
     {
-      tier: "Tier 1",
-      name: "TrustStarter Pool",
-      badge: "입문형",
-      badgeEn: "Beginner",
-      level: "Bronze · Silver",
-      type: "저위험 보호형",
-      typeEn: "Low Risk Protected",
-      apy: "3-5%",
-      structure: "Fixed Yield",
-      partners: ["Aave", "Compound", "Sommelier"],
+      tier: "자산 1",
+      name: "선박 탄소저감 수익권",
+      badge: "탄소",
+      badgeEn: "Carbon",
+      level: "화이트리스트 지갑",
+      type: "DB 실증 구조와 같은 방향",
+      typeEn: "Same structure as the public pilot",
+      apy: "연 6-8% (추정)",
+      structure: "Token-2022 조각",
+      partners: ["해진공 공개 자료", "DB 실증 보도"],
       icon: Shield,
+      color: "from-teal-500 to-cyan-500",
+      bgColor: "from-teal-950/30 to-slate-900",
+      borderColor: "border-teal-500/30",
+      features: ["탄소 감축량 데이터 해시 검증", "수익 분배 시뮬레이션", "화이트리스트 전용"],
+    },
+    {
+      tier: "자산 2",
+      name: "선박 운항 수익권",
+      badge: "선박",
+      badgeEn: "Vessel",
+      level: "화이트리스트 지갑",
+      type: "용선·운항 현금흐름",
+      typeEn: "Charter & operating revenue",
+      apy: "연 5-7% (추정)",
+      structure: "Token-2022 조각",
+      partners: ["해진공 공개 자료"],
+      icon: TrendingUp,
       color: "from-orange-500 to-orange-600",
       bgColor: "from-orange-950/30 to-slate-900",
       borderColor: "border-orange-500/30",
-      features: ["리스크 최소화", "AI Risk < 30 가중 이자", "안전한 입문 단계"],
+      features: ["운항 실적 데이터 해시 검증", "수익 분배 시뮬레이션", "화이트리스트 전용"],
     },
     {
-      tier: "Tier 2",
-      name: "TrustGrow Pool",
-      badge: "성장형",
-      badgeEn: "Growth",
-      level: "Gold+",
-      type: "LST 기반 성장형",
-      typeEn: "LST Based Growth",
-      apy: "10-14%",
-      structure: "Variable Yield",
-      partners: ["Lido", "Swell", "Pendle"],
-      icon: TrendingUp,
-      color: "from-yellow-500 to-orange-500",
-      bgColor: "from-yellow-950/30 to-slate-900",
-      borderColor: "border-yellow-500/30",
-      features: ["LST 리워드 + YT 복합", "Trust Score 750+ gas 면제", "자본 효율 강화"],
-    },
-    {
-      tier: "Tier 3",
-      name: "TrustAlliance Pool",
-      badge: "기관형",
-      badgeEn: "Institutional",
-      level: "Platinum",
-      type: "RWA 연동형",
-      typeEn: "RWA Connected",
-      apy: "12-20%",
-      structure: "RWA + Bond",
-      partners: ["Circle", "Ondo", "BlackRock BUIDL"],
+      tier: "자산 3",
+      name: "항만·물류 수익권",
+      badge: "항만·물류",
+      badgeEn: "Port & Logistics",
+      level: "화이트리스트 지갑",
+      type: "터미널·물류센터 현금흐름",
+      typeEn: "Terminal & logistics revenue",
+      apy: "연 4-6% (추정)",
+      structure: "Token-2022 조각",
+      partners: ["해진공 공개 자료", "부산일보 2026-06-23"],
       icon: Building2,
       color: "from-purple-500 to-pink-500",
       bgColor: "from-purple-950/30 to-slate-900",
       borderColor: "border-purple-500/30",
-      features: ["KYC 완전 통과자 전용", "실물 자산 연동", "LRT 보상"],
-    },
-    {
-      tier: "Tier 4",
-      name: "TrustVault Pool",
-      badge: "DAO",
-      badgeEn: "DAO",
-      level: "All Users",
-      type: "거버넌스 Vault",
-      typeEn: "Governance Vault",
-      apy: "3% + 1%",
-      structure: "Base + Bonus",
-      partners: ["TrustFi DAO"],
-      icon: Lock,
-      color: "from-teal-500 to-cyan-500",
-      bgColor: "from-teal-950/30 to-slate-900",
-      borderColor: "border-teal-500/30",
-      features: ["TPT 스테이킹", "리더십 보너스", "ReTrust 점수 반영"],
-    },
-    {
-      tier: "Tier 5",
-      name: "TrustPartner Pool",
-      badge: "협업형",
-      badgeEn: "Partnership",
-      level: "External",
-      type: "크로스 프로토콜",
-      typeEn: "Cross Protocol",
-      apy: "Variable",
-      structure: "Integration",
-      partners: ["Blast", "Base", "Arbitrum"],
-      icon: Users,
-      color: "from-blue-500 to-indigo-500",
-      bgColor: "from-blue-950/30 to-slate-900",
-      borderColor: "border-blue-500/30",
-      features: ["외부 Pool Wrapper", "Trust Score Oracle 반영", "DAO 인센티브"],
-    },
-    {
-      tier: "Tier 6",
-      name: "ReTrust Reinjection Pool",
-      badge: "재투자",
-      badgeEn: "Reinvestment",
-      level: "Network",
-      type: "보상 재분배",
-      typeEn: "Reward Redistribution",
-      apy: "Auto",
-      structure: "ReFlow",
-      partners: ["TrustDAO Treasury"],
-      icon: RefreshCw,
-      color: "from-green-500 to-emerald-500",
-      bgColor: "from-green-950/30 to-slate-900",
-      borderColor: "border-green-500/30",
-      features: ["수익 재투자", "DAO 운영비", "리더보드 풀 환류"],
+      features: ["터미널 실적 데이터 해시 검증", "수익 분배 시뮬레이션", "화이트리스트 전용"],
     },
   ]
 
   const accessPolicy = [
-    { tier: "Bronze", pools: "Starter", apr: "3-5%", risk: "AI Risk < 30" },
-    { tier: "Silver", pools: "Starter / Vault", apr: "5-8%", risk: "AI Risk < 40" },
-    { tier: "Gold", pools: "Grow / Vault", apr: "10-14%", risk: "AI Risk < 50" },
-    { tier: "Platinum", pools: "All Pools", apr: "12-20% + RWA", risk: "Full KYC" },
+    { tier: "0-399점", pools: "탄소 수익권", apr: "연 6-8% (추정)", risk: "화이트리스트 필수" },
+    { tier: "400-699점", pools: "탄소 / 선박 운항", apr: "연 5-8% (추정)", risk: "화이트리스트 필수" },
+    { tier: "700-1000점", pools: "자산 3종 전체", apr: "연 4-8% (추정)", risk: "화이트리스트 필수" },
   ]
 
   return (
@@ -139,10 +87,11 @@ export default function PoolLineup() {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">신뢰 기반 Pool 전략</h2>
           <p className="text-sm text-slate-500/70 mb-4">Trust-Based Pool Strategy</p>
           <p className="text-xl text-slate-400 max-w-3xl mx-auto">
-            Trust Score에 따라 접근 가능한 자산 그룹과 수익률이 차등화되는 6단계 Pool 구조
+            부산 해양 현금흐름 자산 3종. Trust Score에 따라 접근 가능한 자산 그룹이
+            달라지는 구조입니다. 수익률은 추정치이며, 실제 수익이 아닙니다.
           </p>
           <p className="text-sm text-slate-500/70 max-w-3xl mx-auto">
-            6-tier pool structure with differentiated access and yields based on Trust Score
+            3 Busan maritime asset classes. Access depends on Trust Score. Yields are estimates, not actual returns.
           </p>
         </motion.div>
 
@@ -201,9 +150,9 @@ export default function PoolLineup() {
                   </div>
                 </div>
 
-                {/* Partners */}
+                {/* 근거 */}
                 <div className="mb-4">
-                  <div className="text-xs text-slate-500 mb-2">파트너</div>
+                  <div className="text-xs text-slate-500 mb-2">근거 (공개 자료)</div>
                   <div className="flex flex-wrap gap-2">
                     {pool.partners.map((partner, partnerIdx) => (
                       <span key={partnerIdx} className="px-2 py-1 bg-slate-800/50 rounded text-xs text-slate-300">
@@ -289,12 +238,9 @@ export default function PoolLineup() {
               <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
                 <div className="text-white font-semibold mb-3 text-center">Vault Access Layer</div>
                 <div className="space-y-2 text-sm text-slate-400">
-                  <div>├─ TrustStarter (Low Risk)</div>
-                  <div>├─ TrustGrow (Yield x LST)</div>
-                  <div>├─ TrustAlliance (RWA)</div>
-                  <div>├─ TrustVault (DAO / Points)</div>
-                  <div>├─ TrustPartner (협업)</div>
-                  <div>└─ ReTrust Reinjection (Rewards ReFlow)</div>
+                  <div>├─ 선박 탄소저감 수익권 (연 6-8% 추정)</div>
+                  <div>├─ 선박 운항 수익권 (연 5-7% 추정)</div>
+                  <div>└─ 항만·물류 수익권 (연 4-6% 추정)</div>
                 </div>
               </div>
               <div className="flex justify-center">

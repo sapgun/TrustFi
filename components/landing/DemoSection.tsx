@@ -17,7 +17,7 @@ export default function DemoSection() {
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-teal-500/10 border border-teal-500/20 rounded-full mb-6">
             <Play className="w-4 h-4 text-teal-400" />
-            <span className="text-sm font-medium text-teal-400">라이브 데모</span>
+            <span className="text-sm font-medium text-teal-400">실시간 데모 (devnet)</span>
             <span className="text-xs text-slate-500">Live Demo</span>
           </div>
 
@@ -25,27 +25,32 @@ export default function DemoSection() {
           <p className="text-sm text-slate-500 mb-6">30 Seconds is All You Need</p>
 
           <p className="text-xl text-slate-400 mb-2 leading-relaxed max-w-2xl mx-auto">
-            소셜 로그인부터 신뢰 점수 인증, 안전한 트랜잭션 실행까지
+            지갑 연결부터 자산 구매 기록, 온체인 확인까지
             <br />
             지금 바로 경험해보세요
           </p>
           <p className="text-sm text-slate-500/70 mb-12 max-w-2xl mx-auto">
-            From social login to trust score verification and secure transaction execution
+            From wallet connection to asset purchase record and onchain confirmation
             <br />
             Experience it now
           </p>
 
-          <Link href="/demo">
+          <Link href="/market">
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="group inline-flex items-center gap-3 px-10 py-5 bg-teal-500 hover:bg-teal-400 text-black font-semibold text-xl rounded-lg transition-all shadow-lg shadow-teal-500/20"
             >
               <Play className="w-5 h-5" />
-              데모 시작하기
+              마켓에서 실제 구매 해보기
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </motion.button>
           </Link>
+          <div className="mt-4">
+            <Link href="/demo" className="text-sm text-slate-400 underline hover:text-teal-400">
+              시나리오 데모 보기 (고정된 예시 데이터)
+            </Link>
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

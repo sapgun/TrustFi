@@ -68,11 +68,20 @@ export default function Navbar() {
               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
 
-            <Link href="/app">
+            <Link href="/market">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-4 sm:px-6 py-2 bg-teal-500 hover:bg-teal-400 text-black font-semibold rounded-lg transition-colors text-sm sm:text-base"
+              >
+                마켓 (devnet)
+              </motion.button>
+            </Link>
+            <Link href="/app">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="px-4 sm:px-6 py-2 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg transition-colors text-sm sm:text-base"
               >
                 시작하기
               </motion.button>
