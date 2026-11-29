@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { useConnection, useWallet } from "@solana/wallet-adapter-react"
 import { PublicKey } from "@solana/web3.js"
-import { BUSAN_ASSETS, type BusanAsset } from "@/data/busan-assets"
+import { BUSAN_ASSETS, TRANSFER_HOOK, type BusanAsset } from "@/data/busan-assets"
 import { WalletConnectButton } from "@/components/solana/WalletConnectButton"
 import {
   ASSET_CLASS_LABEL,
@@ -326,8 +326,8 @@ export default function MarketPage() {
           <h2 className="text-lg font-semibold mb-1">보안 검사 (GoPlus 공개 API)</h2>
           <p className="text-xs text-slate-500 mb-3">
             결제 토큰 USDC를 GoPlus 솔라나 API로 실시간 검사합니다. 파트너십이
-            아니라 공개 API 호출입니다. 자산 토큰(RWA)은 아직 발행 전이라 GoPlus
-            데이터가 없습니다.
+            아니라 공개 API 호출입니다. 자산 토큰(RWA)은 devnet에 발행됐습니다.
+            GoPlus는 mainnet 토큰 위주라 devnet 민트 데이터는 없을 수 있습니다.
           </p>
           {goplus == null ? (
             <p className="text-sm text-slate-400">검사 중…</p>
@@ -385,6 +385,61 @@ export default function MarketPage() {
               </div>
             </dl>
           )}
+        </section>
+
+        {/* Transfer Hook (Token-2022) — devnet 검증 완료 */}
+        <section className="mt-6 rounded-xl border border-slate-700 bg-slate-900 p-4">
+          <h2 className="text-lg font-semibold mb-1">
+            전송 제한 (Transfer Hook)
+          </h2>
+          <p className="text-xs text-slate-500 mb-3">
+            RWA 토큰은 Token-2022로 발행됐고, 전송할 때마다 이 프로그램이
+            출발·도착 지갑이 모두 화이트리스트에 있는지 검사합니다. 미등록
+            지갑으로는 보낼 수도 받을 수도 없습니다. devnet에서 직접 검증한
+            결과입니다.
+          </p>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <dt className="text-slate-500">Hook 프로그램</dt>
+              <dd className="font-mono text-xs break-all">
+                <Link
+                  className="text-teal-400 underline"
+                  href={explorerAddressUrl(TRANSFER_HOOK.programId)}
+                  target="_blank"
+                >
+                  {TRANSFER_HOOK.programId}
+                </Link>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-slate-500">RWA 토큰 mint (devnet)</dt>
+              <dd className="font-mono text-xs break-all">
+                <Link
+                  className="text-teal-400 underline"
+                  href={explorerAddressUrl(TRANSFER_HOOK.mint)}
+                  target="_blank"
+                >
+                  {TRANSFER_HOOK.mint}
+                </Link>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-slate-500">화이트리스트 전송 (성공)</dt>
+              <dd className="font-mono text-xs break-all">
+                <Link
+                  className="text-teal-400 underline"
+                  href={explorerTxUrl(TRANSFER_HOOK.verifiedPassTx)}
+                  target="_blank"
+                >
+                  Finalized 확인
+                </Link>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-slate-500">미등록 지갑 전송 (차단)</dt>
+              <dd className="text-sm">{TRANSFER_HOOK.verifiedBlockNote}</dd>
+            </div>
+          </dl>
         </section>
 
         {/* 화이트리스트 + 구매 */}

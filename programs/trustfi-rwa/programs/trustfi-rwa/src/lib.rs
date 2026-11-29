@@ -1,13 +1,19 @@
 use anchor_lang::prelude::*;
+use spl_tlv_account_resolution::account::ExtraAccountMeta;
+use spl_tlv_account_resolution::seeds::Seed;
+use spl_tlv_account_resolution::state::ExtraAccountMetaList;
+use spl_transfer_hook_interface::instruction::ExecuteInstruction;
 
 declare_id!("Gd23DRLgam6LC2uYw8C6o9DU6HjcmRbNH5Swmvb7dyMK");
 
-// TrustFi v2 Busan — RWA 프로그램 뼈대 (Phase 1).
+// TrustFi v2 Busan — RWA 프로그램 (Phase 1 뼈대 + Phase 2 구매 + Phase 3 Transfer Hook).
 // 자산 3종(carbon / vessel / port_logistics)은 같은 구조로 등록되고,
 // 같은 구매 흐름을 쓴다. 달라지는 건 asset_class 메타데이터뿐이다.
 // estimated_yield_bps는 추정치다. 화면에 반드시 "(추정)"으로 표기한다.
-// Transfer Hook은 Phase 1 범위 밖이다 (12월 3일 관문).
-// 배포하지 않는다 (devnet deploy는 Phase 2).
+// Transfer Hook (Phase 3): 이 프로그램 자체가 Token-2022 Transfer Hook이다.
+// execute는 spl-transfer-hook-interface의 Execute discriminator로 호출되며,
+// 출발·도착 지갑이 모두 화이트리스트에 있어야 전송이 통과한다.
+// 화이트리스트는 레지스트리의 WhitelistEntry PDA 하나만 쓴다 (별도 목록 없음).
 
 #[program]
 pub mod trustfi_rwa {
@@ -81,6 +87,72 @@ pub mod trustfi_rwa {
 
         let asset = &mut ctx.accounts.asset;
         asset.total_purchased = asset.total_purchased.checked_add(amount).ok_or(TrustFiError::Overflow)?;
+        Ok(())
+    }
+
+    /// Transfer Hook Execute. Token-2022 프로그램이 전송 시 CPI로 호출한다.
+    /// discriminator는 spl-transfer-hook-interface의 Execute와 같다
+    /// (sha256("spl-transfer-hook-interface:execute")[..8]).
+    /// 출발·도착 지갑이 모두 화이트리스트에 있어야 전송이 통과한다.
+    /// 화이트리스트 검사는 핸들러에서 직접 한다. 토큰 계정의 owner 필드
+    /// (데이터 오프셋 32, 32바이트)에서 지갑을 읽고, 해당 지갑의
+    /// WhitelistEntry PDA를 유도해서 키·소유자·whitelisted 값을 확인한다.
+    /// 화이트리스트에 없는 지갑은 PDA 계정 자체가 없거나 값이 false라서 실패한다.
+    #[instruction(discriminator = [105, 37, 101, 197, 75, 251, 102, 26])]
+    pub fn execute(ctx: Context<ExecuteTransferHook>, amount: u64) -> Result<()> {
+        let _ = amount;
+        check_whitelisted(&ctx.accounts.source, &ctx.accounts.whitelist_source, ctx.program_id)?;
+        check_whitelisted(
+            &ctx.accounts.destination,
+            &ctx.accounts.whitelist_dest,
+            ctx.program_id,
+        )?;
+        Ok(())
+    }
+
+    /// Transfer Hook용 extra account metas 목록 생성. mint마다 한 번 호출한다.
+    /// 목록에는 출발 지갑의 화이트리스트 PDA와 도착 지갑의 화이트리스트 PDA가
+    /// 들어간다. 시드는 토큰 계정 데이터의 owner 필드(오프셋 32, 32바이트)에서 온다.
+    pub fn initialize_hook_metas(ctx: Context<InitializeHookMetas>) -> Result<()> {
+        require!(
+            mint_authority(&ctx.accounts.mint)? == ctx.accounts.authority.key(),
+            TrustFiError::NotMintAuthority
+        );
+        let extra_metas = [
+            ExtraAccountMeta::new_with_seeds(
+                &[
+                    Seed::Literal {
+                        bytes: b"whitelist".to_vec(),
+                    },
+                    Seed::AccountData {
+                        account_index: 0,
+                        data_index: 32,
+                        length: 32,
+                    },
+                ],
+                false,
+                false,
+            )
+            .map_err(|_| TrustFiError::HookMetasFailed)?,
+            ExtraAccountMeta::new_with_seeds(
+                &[
+                    Seed::Literal {
+                        bytes: b"whitelist".to_vec(),
+                    },
+                    Seed::AccountData {
+                        account_index: 2,
+                        data_index: 32,
+                        length: 32,
+                    },
+                ],
+                false,
+                false,
+            )
+            .map_err(|_| TrustFiError::HookMetasFailed)?,
+        ];
+        let mut data = ctx.accounts.extra_account_metas.try_borrow_mut_data()?;
+        ExtraAccountMetaList::init::<ExecuteInstruction>(&mut data, &extra_metas)
+            .map_err(|_| TrustFiError::HookMetasFailed)?;
         Ok(())
     }
 }
@@ -234,6 +306,110 @@ pub struct RecordPurchase<'info> {
     pub system_program: Program<'info, System>,
 }
 
+/// Transfer Hook Execute 계정. 순서는 Token-2022 프로그램이 CPI로 넘기는
+/// 순서와 같아야 한다: source, mint, destination, authority,
+/// extra_account_metas(목록 PDA), whitelist_source, whitelist_dest.
+/// 토큰 계정과 화이트리스트 항목은 AccountInfo로 받아서 핸들러에서 직접 검증한다.
+/// (anchor-spl을 쓰면 solana-zk-token-sdk 2.3.13의 SBF 빌드 버그를 밟는다.
+ /// 2.3.13은 target_os=solana에서 Pedersen import가 빠져서 컴파일이 안 되고,
+ /// 2.3.x에 수정 버전이 없다. 그래서 토큰 계정 파싱을 손으로 한다.)
+#[derive(Accounts)]
+pub struct ExecuteTransferHook<'info> {
+    /// CHECK: 출발 토큰 계정. owner 필드는 핸들러에서 읽는다.
+    pub source: AccountInfo<'info>,
+    /// CHECK: RWA 토큰 mint.
+    pub mint: AccountInfo<'info>,
+    /// CHECK: 도착 토큰 계정. owner 필드는 핸들러에서 읽는다.
+    pub destination: AccountInfo<'info>,
+    /// CHECK: 전송 권한자. Token-2022 프로그램이 넘긴다.
+    pub authority: AccountInfo<'info>,
+    /// CHECK: extra account metas 목록 PDA. Token-2022 프로그램이 넘긴다.
+    #[account(
+        seeds = [b"extra-account-metas", mint.key().as_ref()],
+        bump
+    )]
+    pub extra_account_metas: AccountInfo<'info>,
+    /// CHECK: 출발 지갑의 화이트리스트 항목. 핸들러에서 PDA·소유자·값을 검증한다.
+    pub whitelist_source: AccountInfo<'info>,
+    /// CHECK: 도착 지갑의 화이트리스트 항목. 핸들러에서 PDA·소유자·값을 검증한다.
+    pub whitelist_dest: AccountInfo<'info>,
+}
+
+#[derive(Accounts)]
+pub struct InitializeHookMetas<'info> {
+    #[account(
+        init,
+        payer = authority,
+        space = ExtraAccountMetaList::size_of(2).unwrap(),
+        seeds = [b"extra-account-metas", mint.key().as_ref()],
+        bump
+    )]
+    /// CHECK: Transfer Hook extra account metas 목록. init으로 만든다.
+    pub extra_account_metas: AccountInfo<'info>,
+    /// CHECK: RWA 토큰 mint. mint_authority는 핸들러에서 읽는다.
+    pub mint: AccountInfo<'info>,
+    #[account(mut)]
+    pub authority: Signer<'info>,
+    pub system_program: Program<'info, System>,
+}
+
+/// 토큰 계정 데이터에서 owner(지갑) 읽기. TokenAccount 레이아웃:
+/// mint(0..32), owner(32..64), amount(64..72), ...
+fn token_account_owner(account: &AccountInfo) -> Result<Pubkey> {
+    let data = account.try_borrow_data()?;
+    require!(data.len() >= 64, TrustFiError::InvalidTokenAccount);
+    Ok(Pubkey::new_from_array(
+        data[32..64]
+            .try_into()
+            .map_err(|_| TrustFiError::InvalidTokenAccount)?,
+    ))
+}
+
+/// Mint 데이터에서 mint_authority 읽기. Mint 레이아웃:
+/// mint_authority COption(0..4 discriminant, 4..36 pubkey), ...
+fn mint_authority(mint: &AccountInfo) -> Result<Pubkey> {
+    let data = mint.try_borrow_data()?;
+    require!(data.len() >= 36, TrustFiError::InvalidMint);
+    require!(data[0] == 1, TrustFiError::NotMintAuthority);
+    Ok(Pubkey::new_from_array(
+        data[4..36]
+            .try_into()
+            .map_err(|_| TrustFiError::InvalidMint)?,
+    ))
+}
+
+/// WhitelistEntry 레이아웃: discriminator(0..8), wallet(8..40),
+/// whitelisted(40), bump(41). 총 42바이트.
+fn check_whitelisted(
+    token_account: &AccountInfo,
+    whitelist_entry: &AccountInfo,
+    program_id: &Pubkey,
+) -> Result<()> {
+    let owner = token_account_owner(token_account)?;
+    let (expected_pda, _) =
+        Pubkey::find_program_address(&[b"whitelist", owner.as_ref()], program_id);
+    require!(
+        whitelist_entry.key() == expected_pda,
+        TrustFiError::NotWhitelisted
+    );
+    require!(
+        whitelist_entry.owner == program_id,
+        TrustFiError::NotWhitelisted
+    );
+    let data = whitelist_entry.try_borrow_data()?;
+    require!(data.len() == 42, TrustFiError::NotWhitelisted);
+    require!(
+        Pubkey::new_from_array(
+            data[8..40]
+                .try_into()
+                .map_err(|_| TrustFiError::NotWhitelisted)?,
+        ) == owner,
+        TrustFiError::NotWhitelisted
+    );
+    require!(data[40] != 0, TrustFiError::NotWhitelisted);
+    Ok(())
+}
+
 #[error_code]
 pub enum TrustFiError {
     #[msg("Name is too long (max 32 bytes)")]
@@ -246,4 +422,12 @@ pub enum TrustFiError {
     InvalidAmount,
     #[msg("Arithmetic overflow")]
     Overflow,
+    #[msg("Not the mint authority")]
+    NotMintAuthority,
+    #[msg("Failed to write hook extra account metas")]
+    HookMetasFailed,
+    #[msg("Invalid token account data")]
+    InvalidTokenAccount,
+    #[msg("Invalid mint account data")]
+    InvalidMint,
 }

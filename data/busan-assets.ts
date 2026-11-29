@@ -92,3 +92,20 @@ export const BUSAN_MARKET_FACTS = [
 /** DB증권 연결 문구 — 파트너십 주장이 아니다. 이 문장 그대로만 쓴다. */
 export const DB_PILOT_NOTE =
   "이 상품의 구조는 DB증권이 마리나체인과 함께 공개적으로 진행 중인 선박 탄소 STO 실증과 같은 방향이다. DB증권과의 공식 파트너십은 없다."
+
+/** Token-2022 Transfer Hook — devnet 검증 완료 (2026-11-30, Phase 3).
+ *  RWA 토큰 전송 시 출발·도착 지갑이 모두 화이트리스트에 있어야 통과한다.
+ *  아래 서명은 devnet에서 직접 확인한 실제 트랜잭션이다. */
+export const TRANSFER_HOOK = {
+  programId: "Gd23DRLgam6LC2uYw8C6o9DU6HjcmRbNH5Swmvb7dyMK",
+  mint: "9ukY8RzhrFoFXGgueSWL47MwwQ3qLqrKHAtvtMFF1fpg",
+  mintDecimals: 6,
+  /** 화이트리스트 지갑으로 전송 — 성공, Finalized (2026-11-30) */
+  verifiedPassTx:
+    "3ZQqHfkCd4TW2uFFHZkU4x32FcA3j5GJuj6ppPkKuCxgxrbCq9uSkEKnqfgjntbdnXs1EtBuq5ph7eeCQMpGXmV6",
+  /** 미등록 지갑으로 전송 — Hook이 NotWhitelisted(6001)로 차단 (2026-11-30).
+   *  트랜잭션 자체가 실패해서 서명은 없다. 차단 로그는 프로그램에서 확인됨. */
+  verifiedBlockNote: "미등록 지갑 전송 시 Hook이 NotWhitelisted(6001) 에러로 차단함을 devnet에서 확인 (2026-11-30)",
+  deployTx:
+    "5jJvMUP1hLdwmPZXDtS1MT699tuM4BJDZNv3rRqpaEqN4VhsCKYYpjUxSkQt5HE9GbPny5DZvHWawLQjahssaV5e",
+} as const
