@@ -85,30 +85,31 @@ export default function MultiLayerArchitecture() {
     },
   ]
 
+  // 부산 빌드 기준 — 목업 수치(10억+ 사용자, 100만 TPS, 99% 절감)는 제거했다.
   const expectedImpact = [
     {
       icon: Users,
-      metric: "10억+",
-      label: "사용자 도달 범위",
-      desc: "6개 레이어 통합",
+      metric: "3",
+      label: "부산 RWA 자산군",
+      desc: "탄소·선박·항만",
     },
     {
       icon: Zap,
-      metric: "100만 TPS",
-      label: "총 처리 용량",
-      desc: "병렬 처리",
+      metric: "devnet",
+      label: "Solana 데모 환경",
+      desc: "Helius devnet RPC",
     },
     {
       icon: DollarSign,
-      metric: "99%",
-      label: "가스비 절감",
-      desc: "최적 레이어 자동 선택",
+      metric: "실시간",
+      label: "토큰 보안 검사",
+      desc: "GoPlus 공개 API",
     },
     {
       icon: TrendingUp,
-      metric: "24/7",
-      label: "글로벌 운영",
-      desc: "지역별 최적화",
+      metric: "12-09",
+      label: "온라인 제출 마감",
+      desc: "부산 블록체인 해커톤 2026",
     },
   ]
 

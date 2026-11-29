@@ -1,8 +1,11 @@
 "use client"
 
-import Link from "next/link"
 import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
+
+// TrustFi v2 Busan — 히어로.
+// "99.9% 신원 검증" 같은 목업 수치는 제거했다.
+// 한 문장 스토리: 부산 해양 RWA 투자자용 신뢰 레이어.
 
 export default function Hero() {
   return (
@@ -12,67 +15,60 @@ export default function Hero() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-teal-500/10 rounded-full blur-[120px]" />
       </div>
 
-      {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 sm:py-32">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
           <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold text-white mb-4 leading-[1.2] tracking-tight">
-            <span className="block mb-1 sm:mb-2">누구나</span>
-            <span className="block mb-1 sm:mb-2">어떤 체인이든</span>
+            <span className="block mb-1 sm:mb-2">부산 해양 RWA</span>
             <span className="block bg-clip-text text-transparent bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400">
-              안전하게 한 번에
+              투자자용 신뢰 레이어
             </span>
           </h1>
           <p className="text-lg sm:text-2xl md:text-3xl text-slate-500/60 mb-6 sm:mb-8 font-light px-4">
-            Anyone, Any Chain, Securely in One Place
+            Busan Maritime RWA — Trust Layer for Investors
           </p>
 
           <p className="text-base sm:text-xl md:text-2xl text-slate-400 mb-2 sm:mb-3 max-w-3xl mx-auto leading-relaxed px-4">
-            신뢰 기반 보상이 있는 보안 우선 멀티체인 게이트웨이
+            지갑을 연결하고, 토큰을 검사하고, 점수를 매기고, 그 점수에 맞는 조건으로 산다
           </p>
           <p className="text-sm sm:text-base md:text-lg text-slate-500/70 mb-4 sm:mb-6 max-w-3xl mx-auto px-4">
-            Security-First Multi-Chain Gateway with Trust-Based Rewards
-          </p>
-
-          <p className="text-base sm:text-lg text-slate-500 mb-1 sm:mb-2 max-w-2xl mx-auto px-4">
-            PASS 인증부터 온체인 참여까지, 가장 빠르고 안전한 Web3 온보딩
-          </p>
-          <p className="text-xs sm:text-sm text-slate-600/70 mb-8 sm:mb-12 max-w-2xl mx-auto px-4">
-            From PASS Authentication to On-Chain Participation, The Fastest and Safest Web3 Onboarding
+            Solana devnet 데모 — 부산 블록체인 해커톤 2026, Busan RWA 트랙
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-12 sm:mb-20 px-4">
-            <Link href="/app/onboarding">
+            <a href="#partnership">
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="group w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-teal-500 hover:bg-teal-400 text-black font-semibold text-base sm:text-lg rounded-lg transition-all flex items-center gap-2 justify-center"
               >
                 <span>
-                  지금 시작하기
-                  <span className="block text-xs opacity-70 font-normal">Get Started</span>
+                  자산 보기
+                  <span className="block text-xs opacity-70 font-normal">View Busan RWA Assets</span>
                 </span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </motion.button>
-            </Link>
+            </a>
 
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-transparent border border-slate-700 hover:border-slate-600 text-white font-semibold text-base sm:text-lg rounded-lg transition-all"
-            >
-              <span>
-                자세히 알아보기
-                <span className="block text-xs opacity-60 font-normal">Learn More</span>
-              </span>
-            </motion.button>
+            <a href="#ecosystem">
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-transparent border border-slate-700 hover:border-slate-600 text-white font-semibold text-base sm:text-lg rounded-lg transition-all"
+              >
+                <span>
+                  신뢰 레이어 보기
+                  <span className="block text-xs opacity-60 font-normal">How It Works</span>
+                </span>
+              </motion.button>
+            </a>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto px-4">
             {[
-              { value: "99.9%", label: "신원 검증 성공률", labelEn: "Identity Verification" },
-              { value: "6-Layer", label: "보안 OS", labelEn: "Security OS" },
-              { value: "10+", label: "지원 체인", labelEn: "Supported Chains" },
-              { value: "$0", label: "온보딩 비용", labelEn: "Onboarding Cost" },
+              { value: "3", label: "부산 RWA 자산군", labelEn: "Asset Classes" },
+              { value: "devnet", label: "Solana 데모 환경", labelEn: "Demo Environment" },
+              { value: "실시간", label: "토큰 보안 검사", labelEn: "Token Security Check" },
+              { value: "Trust Score", label: "온체인 신용 점수", labelEn: "On-Chain Credit Score" },
             ].map((stat, idx) => (
               <motion.div
                 key={idx}
@@ -91,6 +87,10 @@ export default function Hero() {
               </motion.div>
             ))}
           </div>
+
+          <p className="text-xs text-slate-600 mt-10">
+            해커톤 데모입니다. 공식 파트너십은 없으며, 수익률은 추정치로 표기합니다.
+          </p>
         </motion.div>
       </div>
     </section>

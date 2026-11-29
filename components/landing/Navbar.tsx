@@ -4,6 +4,7 @@ import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { Shield, Menu, X } from "lucide-react"
 import { useState } from "react"
+import { WalletConnectButton } from "@/components/solana/WalletConnectButton"
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -11,14 +12,14 @@ export default function Navbar() {
   const sections = [
     { id: "demo", label: "데모", labelEn: "Demo" },
     { id: "proof-of-trust", label: "Proof of Trust", labelEn: "" },
-    { id: "ecosystem", label: "생태계", labelEn: "Ecosystem" },
+    { id: "ecosystem", label: "신뢰 레이어", labelEn: "Trust Layer" },
     { id: "technology", label: "기술 스택", labelEn: "Technology" },
     { id: "multi-layer", label: "멀티레이어", labelEn: "Multi-Layer" },
     { id: "features", label: "핵심 기능", labelEn: "Features" },
     { id: "security", label: "보안 OS", labelEn: "Security" },
     { id: "privacy", label: "프라이버시", labelEn: "Privacy" },
-    { id: "partnership", label: "파트너십", labelEn: "Partnership" },
-    { id: "rewards", label: "리워드", labelEn: "Rewards" },
+    { id: "partnership", label: "부산 RWA 마켓", labelEn: "Busan RWA" },
+    { id: "rewards", label: "신용 조건", labelEn: "Credit Terms" },
     { id: "trust-points", label: "Trust Points", labelEn: "" },
     { id: "pools", label: "풀 라인업", labelEn: "Pools" },
     { id: "roadmap", label: "로드맵", labelEn: "Roadmap" },
@@ -56,6 +57,9 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-4">
+            <div className="hidden sm:block">
+              <WalletConnectButton />
+            </div>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="p-2 text-white hover:text-teal-400 transition-colors"

@@ -6,24 +6,24 @@ import { Layers, Zap, Shield, Network } from "lucide-react"
 export default function Technology() {
   const techStack = [
     {
-      category: "크로스체인 메시징",
+      category: "Solana",
       icon: Network,
       color: "teal",
       technologies: [
         {
-          name: "Chainlink CCIP",
-          desc: "안전한 크로스체인 토큰 전송",
-          status: "구현 예정",
+          name: "@solana/kit 8.6.0",
+          desc: "Solana JS SDK — 부산 빌드 표준",
+          status: "사용 중",
         },
         {
-          name: "LayerZero",
-          desc: "옴니체인 메시징 프로토콜",
-          status: "구현 예정",
+          name: "Anchor 0.32.3",
+          desc: "RWA 프로그램 (자산 등록·화이트리스트·구매 기록)",
+          status: "사용 중",
         },
         {
-          name: "NEAR Intent",
-          desc: "사용자 의도 기반 트랜잭션 실행",
-          status: "연구 중",
+          name: "Token-2022",
+          desc: "수익권 토큰 — Transfer Hook은 12월 3일 관문",
+          status: "개발 중",
         },
       ],
     },
@@ -33,50 +33,50 @@ export default function Technology() {
       color: "blue",
       technologies: [
         {
-          name: "6-Layer Security OS",
-          desc: "AI 기반 실시간 위험 감지",
-          status: "운영 중",
+          name: "GoPlus 공개 API",
+          desc: "Solana 토큰 보안 검사 — 공개 API 사용, 제휴 아님",
+          status: "사용 중",
         },
         {
-          name: "idOS Integration",
-          desc: "프라이버시 보호 신원 인증",
-          status: "구현 예정",
+          name: "서명 가드",
+          desc: "RWA 구매 전 트랜잭션 요약·위험 경고",
+          status: "개발 중",
         },
         {
-          name: "Trust Score NFT",
-          desc: "온체인 신용 증명",
-          status: "운영 중",
+          name: "Trust Score",
+          desc: "Solana 온체인 데이터 기반 신용 점수",
+          status: "개발 중",
         },
       ],
     },
     {
-      category: "데이터 & 오라클",
+      category: "데이터 & 인프라",
       icon: Layers,
       color: "purple",
       technologies: [
         {
-          name: "Chainlink Data Feeds",
-          desc: "실시간 가격 및 데이터 오라클",
-          status: "구현 예정",
+          name: "Helius devnet RPC",
+          desc: "온체인 조회·데모 전송 (devnet 전용)",
+          status: "사용 중",
         },
         {
-          name: "BDACS Analytics",
-          desc: "온체인 데이터 분석",
-          status: "운영 중",
+          name: "Solana Wallet Adapter",
+          desc: "Phantom·Solflare 지갑 연결",
+          status: "사용 중",
         },
         {
-          name: "CreditLink",
-          desc: "탈중앙화 신용 데이터",
-          status: "구현 예정",
+          name: "Supabase",
+          desc: "자산 메타·탄소 데이터 스냅샷 저장",
+          status: "개발 중",
         },
       ],
     },
   ]
 
   const statusColors = {
-    "운영 중": "bg-green-500/10 text-green-400 border-green-500/30",
-    "구현 예정": "bg-blue-500/10 text-blue-400 border-blue-500/30",
-    "연구 중": "bg-orange-500/10 text-orange-400 border-orange-500/30",
+    "사용 중": "bg-green-500/10 text-green-400 border-green-500/30",
+    "개발 중": "bg-blue-500/10 text-blue-400 border-blue-500/30",
+    "관문": "bg-orange-500/10 text-orange-400 border-orange-500/30",
   }
 
   const colorClasses = {
@@ -106,16 +106,16 @@ export default function Technology() {
           </div>
 
           <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 tracking-tight">
-            최첨단 Web3 기술로
+            부산 해커톤 빌드에
             <br />
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-400">
-              구축하는 미래
+              쓰는 기술 스택
             </span>
           </h2>
           <p className="text-xl text-slate-400 leading-relaxed max-w-3xl mx-auto">
-            업계 최고의 인프라와 프로토콜을 활용하여
+            실제로 동작하는 것만 쓴다. 아래 &quot;사용 중&quot;은 코드에서 호출하는 것,
             <br />
-            안전하고 확장 가능한 크로스체인 금융 플랫폼을 만듭니다
+            &quot;개발 중&quot;은 부산 빌드에서 만드는 것이다
           </p>
         </motion.div>
 
@@ -171,24 +171,24 @@ export default function Technology() {
           transition={{ duration: 0.8 }}
           className="mt-20 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-12"
         >
-          <h3 className="text-3xl font-bold text-white text-center mb-12">개발 로드맵</h3>
+          <h3 className="text-3xl font-bold text-white text-center mb-12">부산 빌드 일정 — 2026-11-30 ~ 12-09</h3>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                quarter: "2025 Q2",
-                title: "Chainlink CCIP 통합",
-                items: ["크로스체인 토큰 전송", "Data Feeds 연동", "Automation 구현"],
+                quarter: "11-30 ~ 12-03",
+                title: "핵심 한 조각",
+                items: ["지갑 연결·자산 3종·구매 흐름", "Trust Score 온체인 조회", "Transfer Hook 관문 (안 되면 축소)"],
               },
               {
-                quarter: "2025 Q3",
-                title: "LayerZero & idOS",
-                items: ["옴니체인 메시징", "탈중앙화 신원 인증", "CreditLink 통합"],
+                quarter: "12-04 ~ 12-06",
+                title: "devnet 테스트",
+                items: ["프로그램 devnet 배포", "구매·분배 플로우 검증", "서명 가드 장면"],
               },
               {
-                quarter: "2025 Q4",
-                title: "NEAR Intent",
-                items: ["의도 기반 트랜잭션", "네오뱅크 출시", "금융 상품 론칭"],
+                quarter: "12-07 ~ 12-09",
+                title: "데모·제출",
+                items: ["3분 데모 영상", "피치 자료", "12-09 온라인 제출"],
               },
             ].map((phase, idx) => (
               <div key={idx} className="relative">
