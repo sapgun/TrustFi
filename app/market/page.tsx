@@ -556,6 +556,12 @@ export default function MarketPage() {
             기준 실측입니다.
           </p>
           <p>· DB증권·마리나체인과의 공식 파트너십은 없습니다.</p>
+          <p>
+            ·{" "}
+            <Link className="text-teal-400 underline" href="/verify">
+              데이터 검증 패널에서 온체인 실측 확인하기
+            </Link>
+          </p>
         </footer>
       </div>
     </div>

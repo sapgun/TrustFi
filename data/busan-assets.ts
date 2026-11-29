@@ -93,6 +93,40 @@ export const BUSAN_MARKET_FACTS = [
 export const DB_PILOT_NOTE =
   "이 상품의 구조는 DB증권이 마리나체인과 함께 공개적으로 진행 중인 선박 탄소 STO 실증과 같은 방향이다. DB증권과의 공식 파트너십은 없다."
 
+/** 검증 패널에서 서명으로 직접 조회하는 트랜잭션들 (devnet 실측). */
+export const VERIFIED_TXS = [
+  {
+    label: "구매 기록 (Phase 2)",
+    signature:
+      "5b1z5VVHnW7w6xBpJuhCoC3uqCKsnD7YqjJkvFPphNw1ynohynnPwQgzXXaa9R89AUMJPJsLkNYEzMQPBKNhbXnn",
+    note: "carbon 자산 100 USDC 구매 기록. 구매 기록 계정 VjUKDEMPVdoxZ97WFWineLzAPRwr9fQhc2V7P3znZ9d, 슬롯 527648448.",
+  },
+  {
+    label: "화이트리스트 전송 (Phase 3)",
+    signature:
+      "3ZQqHfkCd4TW2uFFHZkU4x32FcA3j5GJuj6ppPkKuCxgxrbCq9uSkEKnqfgjntbdnXs1EtBuq5ph7eeCQMpGXmV6",
+    note: "Hook mint 100토큰을 화이트리스트 지갑으로 전송. Finalized.",
+  },
+  {
+    label: "구매 기록 (Phase 4 재테스트)",
+    signature:
+      "3QJuhCrnziJUfVKcYHRzb8HcscMSeXQADb9RYmeqz8RBU7r87Bp9gmwJCHSazuZzrx9piwTn6KvjVMmzjtL13WXx",
+    note: "vessel 자산 10 USDC 구매 기록. 구매 기록 계정 3ddt8fKzcwjWsC7GSyTKszxxGFJyntsMAnahHMfpauf1, 슬롯 527670848.",
+  },
+  {
+    label: "화이트리스트 전송 (Phase 4 재테스트)",
+    signature:
+      "5s6SDAvXioCayz4Ppx9wMxcjGK3PhQEZmLPh4niA9LukUyRVPHga8sYYkbhax5FDJrABzgxf6xzUDeiocLHsS9Rk",
+    note: "Hook mint 10토큰을 화이트리스트 지갑으로 전송. Finalized. 잔액 payer 890 / B 110.",
+  },
+  {
+    label: "미등록 지갑 전송 (Phase 4 재테스트)",
+    signature:
+      "3cx8XzCaWsPMARW2JcHkW6fHjuoVGpHMZQApYYCGxXP1pkHSXx6khL75foHtQgqY1vwoZDqFCvEry9xTURe95shn",
+    note: "Hook mint 10토큰을 미등록 지갑으로 전송 시도 — Hook이 NotWhitelisted(6001)로 차단. 이 트랜잭션의 '실패'가 정상 결과다. 잔액 payer 890 / C 0 그대로.",
+  },
+] as const
+
 /** Token-2022 Transfer Hook — devnet 검증 완료 (2026-11-30, Phase 3).
  *  RWA 토큰 전송 시 출발·도착 지갑이 모두 화이트리스트에 있어야 통과한다.
  *  아래 서명은 devnet에서 직접 확인한 실제 트랜잭션이다. */
