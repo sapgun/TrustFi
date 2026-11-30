@@ -30,6 +30,7 @@ TrustPort(2025-06)부터 TrustFi v1(2025-10), TrustFi v2 Busan RWA(2026-11)까�
 | 13. Final Report | PASS | 본 보고서 |
 
 - 산정 기준: 코드·배포·문서 기준으로는 11/13 완료, 2개 부분 완료. 공개 검증 기준으로는 SSO 벽 때문에 3개 항목이 BLOCKED/PARTIAL이다. 테스트를 실행하지 않은 항목은 PASS로 보고하지 않았다.
+- 후속 조치 (2026-11-30 16:43 이후): Phase 12의 유일한 FAIL(v1↔TrustPort 직접 링크 없음)을 수정했다. v1 배너에 "TrustPort — The Origin →" 링크 추가 (legacy/trustfi-v1 c9c86ca), TrustPort 푸터에 "TrustFi v1 — Original Security Gateway →" 링크 추가 (legacy/trustport 3693f86, 기존 "v1 링크 미공개" 문구 교체). 양쪽 로컬 `next build --webpack` PASS 및 빌드 HTML 링크 확인, 두 배포 모두 Vercel SUCCESS. 공개 이동 검증은 SSO 벽 때문에 대기 중이라 FAIL은 "해결됨·공개 검증 대기"로 갱신한다. 의존성 스캔(pnpm audit)은 환경 제한으로 BLOCKED (14번 참조).
 
 ## 3. 버전별 복원 결과
 
@@ -56,8 +57,8 @@ TrustPort(2025-06)부터 TrustFi v1(2025-10), TrustFi v2 Busan RWA(2026-11)까�
 
 - 저장소: https://github.com/sapgun/TrustFi (공개)
 - main: 8c5354f (PR #7 머지, Busan v2) — 수정 없음
-- legacy/trustfi-v1: bcd2326 → 0a91a88 → 4f83a32 → 33b79a8 (팁)
-- legacy/trustport: 0bc4ac2 → 567469c (팁)
+- legacy/trustfi-v1: bcd2326 → 0a91a88 → 4f83a32 → 33b79a8 → c9c86ca (팁, 2026-11-30 후속: TrustPort 링크 추가)
+- legacy/trustport: 0bc4ac2 → 567469c → 3693f86 (팁, 2026-11-30 후속: TrustFi v1 링크 추가)
 - feat/version-navigation: 961e4bc → ac7cc2a (팁)
 - logo-landing-flow (e8a5433): 미푸시, 본 작업과 무관, 사용자 승인 대기
 
@@ -73,13 +74,14 @@ TrustPort(2025-06)부터 TrustFi v1(2025-10), TrustFi v2 Busan RWA(2026-11)까�
 - 프로덕션: DKVXFEnCULYYpr7HSSCdg61Vn9Nf (2026-11-30 09:53 KST, 커밋 8c5354f).
 - v1 성공 배포: CFbREQxEEeZe9iFU1f4xYh935xgz (4f83a32), EcCTWiLEBihpwkLS57iXUMHbV3FM (33b79a8). 실패 2건: dpl_FmDst7tkV7Le2pRUMsyoUztsxDhH, dpl_DXqowC3YzycQT5dEpps9oE65GC3q (로그 조회 불가로 원인 미확정, Next 16.0.10 교체 후 성공).
 - TrustPort 성공 배포: ARJjRUUvBPWMAYwKbtFkSiqkDv5X (567469c). 실패 1건: dpl_9im8KCyATANTPxFaT7r1cL4mP2Ym.
+- 후속 링크 수정 배포 (2026-11-30, GitHub 커밋 상태로 SUCCESS 확인, 대시보드 페이지 ID 기준 — dpl_ ID는 Vercel API 403으로 조회 불가): v1 c9c86ca → 3Fa6pTs2Y7KoEfVWDqzC7ZtVg1P9, TrustPort 3693f86 → HdqpgAC7FYmMwixHFoaNMC4FNoC2. 프리뷰 URL은 SSO 벽 때문에 여전히 302.
 - 버전 탐색 성공 배포: 3UwsmVkQMHbwqQUxnjmAvZ6eX1Vq (961e4bc), FpvtSAmJM5bqxXNkcGGDN3E1QMGH (ac7cc2a).
 - 환경변수: TRUSTFI_AUTHORITY_KEYPAIR_JSON + HELIUS_API_KEY (Production + Preview).
 
 ## 8. 원본 대비 변경점
 
-- v1: 빌드 webpack 고정, pnpm postinstall 승인 (allowBuilds), Node 24.x 고정, Next 16.0.10, Historical 배너 추가, 송금 방송 시뮬레이션 전환. 그 외 코드·디자인은 원본 그대로.
-- TrustPort: 원본 소스가 없어 전체 재구성. 이미지·문서는 원본 그대로.
+- v1: 빌드 webpack 고정, pnpm postinstall 승인 (allowBuilds), Node 24.x 고정, Next 16.0.10, Historical 배너 추가, 송금 방송 시뮬레이션 전환. 후속: 배너에 TrustPort 원본 링크 추가 (c9c86ca, nav 레이어만 변경). 그 외 코드·디자인은 원본 그대로.
+- TrustPort: 원본 소스가 없어 전체 재구성. 이미지·문서는 원본 그대로. 후속: 푸터에 TrustFi v1 링크 추가 (3693f86, "v1 링크 미공개" 문구 교체).
 - v2: Versions 메뉴·/history·중앙 레지스트리·푸터 링크 추가 (5개 파일). /market·/verify·lib 코드는 미변경.
 
 ## 9. 복원된 기능
@@ -94,7 +96,7 @@ TrustPort(2025-06)부터 TrustFi v1(2025-10), TrustFi v2 Busan RWA(2026-11)까�
 - trustport-security-modules.zip (아카이브 미회수).
 - v0 프리뷰 (402 사망, 복원 불가).
 - v1의 /app 전체 동작은 Privy 키 설정 여부에 달림 (Vercel 설정 미확인).
-- v1 ↔ TrustPort 직접 링크 (v2 /history 경유만 가능).
+- v1 ↔ TrustPort 직접 링크 — 구현 완료 (c9c86ca·3693f86), SSO 해제 후 공개 검증 대기.
 
 ## 11. UI/UX Screenshots
 
@@ -121,14 +123,14 @@ TrustPort(2025-06)부터 TrustFi v1(2025-10), TrustFi v2 Busan RWA(2026-11)까�
 - Alchemy 키 Git 이력 노출 (로테이션 미확인).
 - v2 보안 헤더 없음 (CSP 등).
 - 교차 버전 세션·DB 격리 확인 (별도 오리진, 공용 쿠키·DB 없음).
-- 의존성 취약점 스캔 NOT TESTED.
+- 의존성 취약점 스캔 BLOCKED (환경 제한, 2026-11-30 시도): `pnpm audit`은 샌드박스 프록시 정책으로 npm audit 엔드포인트 POST가 403 차단. `npm audit`은 package-lock 없음으로 불가. Dependabot alerts는 레포에서 비활성화. OSV 직접 조회는 외부 POST 승인 요청 시간 초과로 미실행. 취약점 유무 미확인 — 환경 밖에서 실행 필요.
 
 ## 15. Test Results
 
 - 상세는 10_TEST_REPORT.md 참조.
 - 빌드: 전 버전 PASS (webpack). tsc 선행 오류는 원본 그대로 (v1 33건, v2 기존 파일 오류 유지, 내 파일 신규 0건).
 - 로컬 런타임: v2 /·/history·/market·/verify 200, v1 /·/demo 200, /app Privy 설정 오류 화면 (원본 동작), TrustPort /·이미지 20개 200.
-- 크로스 버전 E2E: v1→v2 PASS, TrustPort→v2 PASS, v2→레거시 PARTIAL (링크 존재, 목적지 SSO 벽), v1→TrustPort FAIL (직접 링크 없음), 모바일·뒤로가기·새로고침 NOT TESTED, Deep Link PASS.
+- 크로스 버전 E2E: v1→v2 PASS, TrustPort→v2 PASS, v2→레거시 PARTIAL (링크 존재, 목적지 SSO 벽), v1→TrustPort 링크 구현 완료 (빌드 HTML 확인, 배포 SUCCESS) — 공개 이동 검증은 SSO 벽으로 대기, 모바일·뒤로가기·새로고침 NOT TESTED, Deep Link PASS.
 
 ## 16. Regression Results
 
@@ -159,7 +161,7 @@ TrustPort(2025-06)부터 TrustFi v1(2025-10), TrustFi v2 Busan RWA(2026-11)까�
 ## 21. 후속 개발 권장사항
 
 1. **SSO 해제 후 공개 검증이 최우선**: 프리뷰 3개 URL을 브라우저로 열어 버전 전환·/history·멀티 뷰포트 스크린샷을 찍고, 본 문서의 NOT TESTED 항목을 해소한다.
-2. **v1 ↔ TrustPort 직접 링크 추가**: 배너·푸터에 "Explore Other Versions"를 넣어 크로스 버전 흐름 5번을 메운다.
+2. **v1 ↔ TrustPort 직접 링크 추가 — 완료 (2026-11-30)**: 배너·푸터에 양방향 링크 추가, 빌드·배포 SUCCESS. SSO 해제 후 공개 이동 검증만 남았다.
 3. **feat/version-navigation 머지**: 공개 검증 완료 후 사용자가 "머지해"로 승인하면 머지. 레거시 브랜치는 머지 대상이 아니라 독립 프리뷰로 유지하는 것이 구조상 맞다 (PR은 참고용으로만 생성).
 4. **K7 확인**: Vercel의 NEXT_PUBLIC_PRIVY_APP_ID 설정 여부 — v1 /app의 동작 범위를 결정한다.
 5. **보안 강화 (사용자 "나중에" 항목)**: 해커톤 제출 이후 /api/whitelist 속도 제한·서명 요구, 키 분리, 민트 권한 비활성화, LICENSE, pnpm audit.
@@ -176,7 +178,7 @@ TrustPort(2025-06)부터 TrustFi v1(2025-10), TrustFi v2 Busan RWA(2026-11)까�
 | TrustPort 원본 또는 재구성본의 출처가 명확하다 | PASS (재구성, 출처 명시) |
 | 각 버전의 배포 상태가 확인되었다 | PASS (성공·실패·ID 전부 기록) |
 | 버전 탐색 UI가 구현되었다 | PASS (메뉴·레지스트리·/history) |
-| 모든 공개 버전 간 양방향 이동이 가능하다 | PARTIAL (v1↔TrustPort 직접 링크 없음, SSO 벽) |
+| 모든 공개 버전 간 양방향 이동이 가능하다 | PARTIAL (링크 구현 완료, SSO 벽으로 공개 검증 대기) |
 | 모바일 및 데스크톱 UX가 검증되었다 | NOT TESTED (브라우저 렌더링 불가) |
 | 레거시 금융 기능의 안전한 격리가 이루어졌다 | PASS (실자금 이동 비활성화, devnet 격리) |
 | 기존 v2에 대한 신규 회귀가 발생하지 않았다 | PARTIAL (서빙 200 확인, 지갑·온체인 런타임 미검증) |
