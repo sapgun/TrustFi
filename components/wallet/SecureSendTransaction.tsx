@@ -1,5 +1,11 @@
 "use client"
 
+// PATCHED (Phase 8, 2026-11-30): real-money movement disabled in this
+// historical restoration. The original executeTransaction() broadcast a real
+// EVM transaction via the wallet provider (eth_sendTransaction). This build
+// only simulates the execution and shows a demo receipt: no wallet signing
+// request, no broadcast, no funds move. The security review, delay timer,
+// Trust Score update (demo Supabase record) and UI flow are unchanged.
 import { useState, useEffect } from "react"
 import { usePrivy, useWallets } from "@privy-io/react-auth"
 import { motion, AnimatePresence } from "framer-motion"
@@ -113,27 +119,17 @@ export default function SecureSendTransaction() {
   }
 
   const executeTransaction = async () => {
-    console.log("[v0] Executing transaction...")
+    // PATCHED (Phase 8): demo simulation only — see the file header.
+    console.log("[legacy-demo] Simulating transaction execution (no broadcast)...")
     setStep("executing")
 
     try {
       if (!wallet) throw new Error("Wallet not found")
 
-      const provider = await wallet.getEthereumProvider()
+      // Simulated receipt hash (clearly marked demo, never broadcast).
+      const txHash = `0xdemo${Array.from({ length: 60 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("")}`
 
-      const txHash = await provider.request({
-        method: "eth_sendTransaction",
-        params: [
-          {
-            from: wallet.address,
-            to,
-            value: `0x${(Number.parseFloat(amount) * 1e18).toString(16)}`,
-            gas: "0x5208",
-          },
-        ],
-      })
-
-      console.log("[v0] Transaction sent:", txHash)
+      console.log("[legacy-demo] Simulated transaction:", txHash)
 
       await updateUserTrustScore(wallet.address)
 
@@ -210,6 +206,11 @@ export default function SecureSendTransaction() {
             <Shield className="h-6 w-6 text-teal-500" />
             보안 거래 전송
           </h3>
+
+          {/* PATCHED (Phase 8): Demo Mode Indicator — no real funds move. */}
+          <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+            DEMO — 시뮬레이션 전용: 실제 자금이 이동하지 않으며, 지갑 서명 요청도 보내지 않습니다.
+          </div>
 
           <div className="space-y-4">
             <div>
@@ -356,7 +357,7 @@ export default function SecureSendTransaction() {
                   onClick={handleExecute}
                   className="flex-1 py-4 bg-gradient-to-r from-teal-500 to-blue-600 text-white font-bold rounded-lg hover:shadow-xl transition-all"
                 >
-                  거래 실행
+                  데모 거래 실행 (시뮬레이션)
                 </button>
                 <button
                   onClick={handleCancel}
@@ -403,8 +404,8 @@ export default function SecureSendTransaction() {
               className="bg-green-500 text-white rounded-xl p-8 text-center"
             >
               <CheckCircle className="h-16 w-16 mx-auto mb-4" />
-              <h3 className="text-3xl font-bold mb-2">거래 성공!</h3>
-              <p className="text-lg">Trust Score +10점 획득</p>
+              <h3 className="text-3xl font-bold mb-2">데모 거래 성공!</h3>
+              <p className="text-lg">Trust Score +10점 획득 (시뮬레이션)</p>
             </motion.div>
 
             {canCancel && cancelTimer > 0 && (

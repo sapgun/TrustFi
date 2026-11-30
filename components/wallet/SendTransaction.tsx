@@ -1,26 +1,30 @@
+// PATCHED (Phase 8, 2026-11-30): real-money movement disabled in this
+// historical restoration. The original component broadcast a real EVM
+// transaction via wagmi useSendTransaction. This build only simulates the
+// execution and shows a demo receipt: no wallet signing request, no
+// broadcast, no funds move. (This component is currently not imported by any
+// page — dead code kept for the historical record — but it must not be
+// re-enableable into a live broadcast.)
 'use client';
 
 import { useState } from 'react';
-import { useSendTransaction, useWaitForTransactionReceipt } from 'wagmi';
-import { parseEther } from 'viem';
 import { motion } from 'framer-motion';
 
 export default function SendTransaction() {
   const [to, setTo] = useState('');
   const [amount, setAmount] = useState('');
-
-  const { sendTransaction, data: hash, isPending } = useSendTransaction();
-  const { isLoading: isConfirming, isSuccess } = useWaitForTransactionReceipt({
-    hash,
-  });
+  const [demoHash, setDemoHash] = useState<string | null>(null);
+  const [isSimulating, setIsSimulating] = useState(false);
 
   const handleSend = async () => {
     if (!to || !amount) return;
 
-    sendTransaction({
-      to: to as `0x${string}`,
-      value: parseEther(amount),
-    });
+    // Demo simulation only — no broadcast.
+    setIsSimulating(true);
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    const hash = `0xdemo${Array.from({ length: 60 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('')}`;
+    setDemoHash(hash);
+    setIsSimulating(false);
   };
 
   return (
@@ -28,6 +32,11 @@ export default function SendTransaction() {
       <h3 className="text-xl font-bold text-gray-900 mb-4">
         Send Transaction
       </h3>
+
+      {/* PATCHED (Phase 8): Demo Mode Indicator — no real funds move. */}
+      <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        DEMO — 시뮬레이션 전용: 실제 자금이 이동하지 않으며, 지갑 서명 요청도 보내지 않습니다.
+      </div>
 
       <div className="space-y-4">
         <div>
@@ -61,24 +70,24 @@ export default function SendTransaction() {
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={handleSend}
-          disabled={isPending || isConfirming || !to || !amount}
+          disabled={isSimulating || !to || !amount}
           className="w-full py-3 bg-gradient-to-r from-teal-500 to-blue-600 text-white font-semibold rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {isPending ? 'Confirming...' : isConfirming ? 'Processing...' : 'Send'}
+          {isSimulating ? 'Simulating...' : 'Send (Demo)'}
         </motion.button>
 
-        {hash && (
+        {demoHash && (
           <div className="text-sm">
-            <div className="text-gray-600">Transaction Hash:</div>
+            <div className="text-gray-600">Demo Hash (시뮬레이션):</div>
             <div className="font-mono text-xs text-teal-600 break-all">
-              {hash}
+              {demoHash}
             </div>
           </div>
         )}
 
-        {isSuccess && (
+        {demoHash && (
           <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-green-700">
-            ✅ Transaction successful!
+            ✅ Demo transaction simulated — no funds moved.
           </div>
         )}
       </div>
