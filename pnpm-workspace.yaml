@@ -1,0 +1,12 @@
+# PATCHED (restoration fix, 2026-11-30): approve postinstall scripts for the
+# native packages this branch needs. Vercel's pnpm (10/11) blocks postinstall
+# scripts by default; without this, @tailwindcss/oxide never downloads its
+# platform binary and `next build` fails. Mirrors the allowBuilds list in the
+# v2 branch (main:pnpm-workspace.yaml), plus @tailwindcss/oxide for Tailwind v4.
+allowBuilds:
+  '@tailwindcss/oxide': true
+  bufferutil: true
+  keccak: true
+  sharp: true
+  unrs-resolver: true
+  utf-8-validate: true

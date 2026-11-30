@@ -103,5 +103,8 @@
       "bufferutil",
       "utf-8-validate"
     ]
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
