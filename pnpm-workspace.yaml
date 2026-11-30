@@ -1,0 +1,11 @@
+# PATCHED (restoration fix, 2026-11-30): approve postinstall scripts for
+# native packages, mirroring the v2 branch (main:pnpm-workspace.yaml).
+# This branch has no native deps today; the file keeps the install behavior
+# identical to v2 in case one is added later.
+allowBuilds:
+  '@tailwindcss/oxide': true
+  bufferutil: true
+  keccak: true
+  sharp: true
+  unrs-resolver: true
+  utf-8-validate: true
