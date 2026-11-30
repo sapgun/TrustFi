@@ -24,6 +24,8 @@
 | K11 | 레포 LICENSE 없음 | 공개 조회 가능하나 법적 무권리 보유 상태 | LICENSE 추가 여부 사용자 결정 |
 | K12 | TrustPort %28 인코딩 괄호 404 | Next 정적 서빙에서 인코딩된 괄호 URL 404 (실제 사용에는 문제없음) | 파일명 정규화 검토 (원본 파일명 유지 원칙과 저울질) |
 | K13 | 미회수 에셋 | trustport-security-modules.zip, Drive PDF 2건 링크 전용 | 회수 가능 여부 재확인 |
+| K14 | TrustPort 갤러리 이미지 크롭 — 수정 완료, 공개 시각 확인 대기 | 2026-11-30 21:00 브라우저 검증 지적: 정사각형 썸네일(object-fit: cover)에서 와이드 원본 좌우가 잘림 ("TrustPort" 텍스트, "APPROVAL DELAY" 잘림). 수정: `app/globals.css` `.figure img`를 `object-fit: contain`으로 변경, 중립 배경(#e9e7e1)으로 레터박스. 갤러리 디자인 언어 변경 없음. legacy/trustport 82b42b2, `next build --webpack` PASS, 빌드된 CSS에서 `object-fit:contain` 확인 및 `cover` 0건 | K1 해제 후 프리뷰에서 갤러리 카드 전체 이미지 노출 여부 시각 확인 |
+| K15 | /history 버전 상태 SHA 구식 — 수정 완료, 공개 검증 대기 | 버전 레지스트리(`data/versions.ts`, /history의 단일 소스)가 v1 33b79a8 / TrustPort 567469c를 표시했으나 실제 팁은 c9c86ca / 82b42b2였음 (TrustPort는 갤러리 수정 K14로 3693f86 → 82b42b2로 다시 이동). 레지스트리 2곳만 갱신, /history는 레지스트리를 읽어 자동 반영. feat/version-navigation 빌드 PASS | K1 해제 후 /history에서 표시 SHA가 현재 팁과 일치하는지 확인 |
 
 ## DEFERRED (사용자 결정 대기)
 

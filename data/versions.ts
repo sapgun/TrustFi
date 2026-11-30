@@ -66,7 +66,7 @@ export const VERSIONS: VersionEntry[] = [
     loginRequired: true,
     sourceReference: {
       branch: "legacy/trustfi-v1",
-      commit: "33b79a8",
+      commit: "c9c86ca",
     },
   },
   {
@@ -81,7 +81,7 @@ export const VERSIONS: VersionEntry[] = [
     loginRequired: true,
     sourceReference: {
       branch: "legacy/trustport",
-      commit: "567469c",
+      commit: "82b42b2",
     },
   },
   {
