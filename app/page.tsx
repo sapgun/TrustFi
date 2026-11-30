@@ -14,6 +14,7 @@ import TrustPointSystem from "@/components/landing/TrustPointSystem"
 import PoolLineup from "@/components/landing/PoolLineup"
 import FutureRoadmap from "@/components/landing/FutureRoadmap"
 import CTA from "@/components/landing/CTA"
+import Footer from "@/components/landing/Footer"
 
 export default function Home() {
   return (
@@ -60,6 +61,7 @@ export default function Home() {
         <FutureRoadmap />
       </div>
       <CTA />
+      <Footer />
     </main>
   )
 }
