@@ -14,6 +14,12 @@ export default function LegacyBanner() {
         >
           Back to TrustFi v2 →
         </a>
+        <a
+          href="https://trust-port-git-legacy-trustport-sapgun-s-projects.vercel.app/"
+          className="font-semibold text-teal-400 underline underline-offset-2 hover:text-teal-300"
+        >
+          TrustPort — The Origin →
+        </a>
       </div>
     </div>
   )
