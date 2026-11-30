@@ -311,10 +311,12 @@ export default function TrustPortArchive() {
           <a className="back-link" href="https://trust-port.vercel.app/">
             Back to TrustFi v2 →
           </a>
-          <p>
-            TrustFi v1 (October 2025) is being restored separately as its own
-            archive. No live v1 link is published yet.
-          </p>
+          <a
+            className="back-link"
+            href="https://trust-port-git-legacy-trustfi-v1-sapgun-s-projects.vercel.app/"
+          >
+            TrustFi v1 — Original Security Gateway →
+          </a>
           <p className="fine">
             TrustPort origin archive · Reconstructed 2026 · Source material:
             June–October 2025 · Static site — no wallet, no login, no
