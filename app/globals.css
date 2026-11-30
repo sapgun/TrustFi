@@ -276,7 +276,10 @@ section h2 {
 .figure img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* contain, not cover: wide originals (e.g. TrustPort wordmark,
+     APPROVAL DELAY panels) must not be cropped at the edges.
+     The .thumb neutral background letterboxes the rest. */
+  object-fit: contain;
 }
 
 .figure figcaption {
