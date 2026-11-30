@@ -175,7 +175,7 @@ export default function PrivacyModel() {
             <div>
               <div className="text-purple-400 font-semibold mb-3">✓ TrustFi Shield 선택 시</div>
               <ul className="space-y-2 text-slate-300">
-                <li>• 완전한 익명성 보장</li>
+                <li>• 익명성 보호 설계</li>
                 <li>• 최고 수준의 보안 기능</li>
                 <li>• 월간/연간 구독료로 이용</li>
                 <li>• 신원 인증 불필요</li>

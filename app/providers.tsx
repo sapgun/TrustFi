@@ -6,16 +6,10 @@ import { PrivyProvider } from "@privy-io/react-auth"
 export function Providers({ children }: { children: React.ReactNode }) {
   const privyAppId = process.env.NEXT_PUBLIC_PRIVY_APP_ID
 
+  // 부산 빌드에서는 Solana Wallet Adapter가 지갑 연결을 맡는다.
+  // Privy env가 없어도 앱을 막지 않는다 (기존에는 에러 화면으로 전체 앱이 멈췄다).
   if (!privyAppId) {
-    return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-        <div className="text-center">
-          <div className="text-red-400 text-xl mb-4">설정 오류</div>
-          <div className="text-slate-400">NEXT_PUBLIC_PRIVY_APP_ID 환경 변수가 설정되지 않았습니다.</div>
-          <div className="text-slate-500 text-sm mt-2">Vars 섹션에서 환경 변수를 확인해주세요.</div>
-        </div>
-      </div>
-    )
+    return <>{children}</>
   }
 
   return (
@@ -28,8 +22,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
           accentColor: "#14b8a6",
         },
         embeddedWallets: {
-          createOnLogin: "all-users",
-          requireUserPasswordOnCreate: false,
+          ethereum: {
+            createOnLogin: "all-users",
+          },
+          solana: {
+            createOnLogin: "all-users",
+          },
         },
       }}
     >

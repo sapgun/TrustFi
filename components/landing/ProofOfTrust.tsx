@@ -205,7 +205,7 @@ export default function ProofOfTrust() {
           </div>
           <div className="mt-8 pt-8 border-t border-slate-800">
             <p className="text-slate-300 text-center leading-relaxed mb-2">
-              Trust Score NFT가 증명서 역할을 하며, 높은 신뢰도를 가진 사용자는
+              Trust Score NFT(개념)가 증명서 역할을 하며, 높은 신뢰도를 가진 사용자는
               <br />더 많은 금융 서비스와 혜택에 접근할 수 있습니다
             </p>
             <p className="text-sm text-slate-500/70 text-center leading-relaxed">
